@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { HelpCircle, Lightbulb, Wrench } from 'lucide-react';
 import { APERSEPSI_CASES } from '../../data/curriculumData';
+import ladderImg from '../../assets/images/apersepsi_electrician_ladder_1796131387305.jpg';
+import solarImg from '../../assets/images/apersepsi_solar_roof_1796131387817.jpg';
+import rampImg from '../../assets/images/apersepsi_wheelchair_ramp_1796131388069.jpg';
+
+const APERSEPSI_IMAGE_MAP: Record<string, string> = {
+  tangga: ladderImg,
+  'panel-surya': solarImg,
+  ramp: rampImg,
+};
 
 interface ApersepsiSectionProps {
   apersepsiNotes: Record<string, string>;
@@ -81,7 +90,9 @@ export function ApersepsiSection({
 
       {/* 4 Vocational Case Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {APERSEPSI_CASES.map((item, idx) => (
+        {APERSEPSI_CASES.map((item, idx) => {
+          const resolvedImageSrc = APERSEPSI_IMAGE_MAP[item.id] ?? item.imagePath;
+          return (
           <article
             key={item.id}
             className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col"
@@ -89,9 +100,9 @@ export function ApersepsiSection({
             <div className="aspect-[4/3] bg-slate-100 border-b border-slate-200 overflow-hidden flex items-center justify-center">
               {item.svgType === 'atap' ? (
                 <RoofTrussSvg />
-              ) : item.imagePath && !imgErrors[item.id] ? (
+              ) : resolvedImageSrc && !imgErrors[item.id] ? (
                 <img
-                  src={item.imagePath}
+                  src={resolvedImageSrc}
                   alt={item.imageAlt ?? item.title}
                   referrerPolicy="no-referrer"
                   onError={() =>
@@ -135,7 +146,8 @@ export function ApersepsiSection({
               </div>
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
 
       {/* Pertanyaan Pemantik Sebelum Masuk Materi */}

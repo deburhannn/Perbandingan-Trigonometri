@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, BookOpen, CheckCircle2, Compass, Layers, Target } from 'lucide-react';
 import type { SectionId } from '../../types/mpi';
 import { DEVELOPER_PROFILE } from '../../data/curriculumData';
+import heroTrigonometryImg from '../../assets/images/hero_smk_trigonometry_1796131387180.jpg';
 
 interface BerandaSectionProps {
   onStartLearning: () => void;
@@ -66,7 +67,7 @@ export function BerandaSection({
           <div className="lg:col-span-5 bg-slate-100 border-t lg:border-t-0 lg:border-l border-slate-200 min-h-[240px] flex items-center justify-center relative overflow-hidden">
             {!heroImgError ? (
               <img
-                src="/src/assets/images/hero_smk_trigonometry_1796131387180.jpg"
+                src={heroTrigonometryImg}
                 alt="Ilustrasi penerapan trigonometri SMK: teodolit survei, panel surya miring, dan gambar teknik atap bangunan."
                 referrerPolicy="no-referrer"
                 onError={() => setHeroImgError(true)}
